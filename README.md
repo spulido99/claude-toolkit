@@ -8,6 +8,7 @@ Personal marketplace of plugins, skills, and commands for Claude Code.
 |--------|-------------|------------|
 | **[deepagents-builder](plugins/deepagents-builder)** | Build AI agents with LangChain's DeepAgents | 6 skills, 14 commands, 6 agents |
 | **[dev-patterns](plugins/dev-patterns)** | Cross-cutting reference patterns for common tech stacks (AWS CDK + DynamoDB design + Expo / React Native) | 3 skills |
+| **[agent-workflow](plugins/agent-workflow)** | Agent workflow skills: land a finished ticket on the project's integration branch | 1 skill |
 | **[digital-marketing](plugins/digital-marketing)** | Digital marketing campaigns with Chrome automation | 1 skill |
 | **[linkedin-ai-voice](plugins/linkedin-ai-voice)** | LinkedIn AI thought leadership content | 1 skill |
 
