@@ -44,6 +44,15 @@
       "author": {
         "name": "spuli"
       }
+    },
+    {
+      "name": "agent-workflow",
+      "source": "./plugins/agent-workflow",
+      "description": "Skills del flujo de trabajo con agentes: aterrizar un ticket terminado en la rama de integración del proyecto.",
+      "version": "1.0.0",
+      "author": {
+        "name": "spuli"
+      }
     }
   ]
 }
