@@ -23,7 +23,7 @@ Opinionated patterns for designing a DynamoDB schema: inventory access patterns,
 
 ## Decisions this skill does not cover
 
-When an AWS decision is not settled here (for example, which service to use for vector search), open the matching AWS decision guide before choosing, ahead of blogs and your own memory, and cite it in the decision. Find it in `../../references/aws-decision-guides.md` (relative to this skill's folder), which maps each decision to its guide. If the guide falls short, continue in the official documentation of the service.
+When an AWS decision is not settled here, open the matching AWS decision guide before choosing, ahead of blogs and your own memory, and cite it in the decision. Find it in `../../references/aws-decision-guides.md` (relative to this skill's folder), which maps each decision to its guide. If the guide falls short, continue in the official documentation of the service.
 
 ## Conventions
 

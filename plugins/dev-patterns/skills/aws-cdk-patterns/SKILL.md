@@ -23,7 +23,7 @@ patterns for common use cases, and catalogs known gotchas.
 
 ## Decisions this skill does not cover
 
-When an AWS decision is not settled here (for example, which service to use for vector search), open the matching AWS decision guide before choosing, ahead of blogs and your own memory, and cite it in the decision. Find it in `../../references/aws-decision-guides.md` (relative to this skill's folder), which maps each decision to its guide. If the guide falls short, continue in the official documentation of the service.
+When an AWS decision is not settled here, open the matching AWS decision guide before choosing, ahead of blogs and your own memory, and cite it in the decision. Find it in `../../references/aws-decision-guides.md` (relative to this skill's folder), which maps each decision to its guide. If the guide falls short, continue in the official documentation of the service.
 
 ## Cross-cutting principles
 
@@ -51,6 +51,6 @@ exception for extra-simple applications where a single handler is acceptable.
 2. **`references/01-serverless-api.md`** — Lambda + DynamoDB + API Gateway applied inside the hexagonal pattern.
 3. **`references/02-auth-stack.md`** — Cognito User Pool with Google federated identity.
 4. **`references/03-static-site.md`** — S3 + CloudFront + OAC for SPA hosting, including CloudFront domain registration for CORS and Cognito callbacks.
-5. **`references/04-database.md`** — Aurora Serverless v2 with scale-to-zero, DynamoDB access patterns (single-table vs. multi-table decision tree, atomic uniqueness, identity-verified updates, TTL).
+5. **`references/04-database.md`** — Aurora DSQL or Aurora Serverless v2 with scale-to-zero, DynamoDB access patterns (single-table vs. multi-table decision tree, atomic uniqueness, identity-verified updates, TTL).
 6. **`references/05-shared-utilities.md`** — Response helpers (`createResponse`, `withCors`), body parsing (`parseBody`), environment validation (`validateEnv`), secrets loading with cold-start cache, standardized `ApiResponse<T>` and `ErrorCodes`.
 7. **`references/06-deploy-workflow.md`** — Pre-deploy checklist, stage and suffix system, CloudFront domain registration in `cdk.json` context, basic rollback strategy, and documented limitations.
