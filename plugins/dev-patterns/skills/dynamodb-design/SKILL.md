@@ -21,6 +21,10 @@ Opinionated patterns for designing a DynamoDB schema: inventory access patterns,
 | Diagnosing a production symptom | `references/07-gotchas.md` |
 | Atomic uniqueness, identity-verified updates, cursor pagination (runtime patterns with full TypeScript) | `aws-cdk-patterns/references/04-database.md` §4-6 |
 
+## Decisions this skill does not cover
+
+When an AWS decision is not settled here (for example, which service to use for vector search), open the matching AWS decision guide before choosing, ahead of blogs and your own memory, and cite it in the decision. Find it in `../../references/aws-decision-guides.md` (relative to this skill's folder), which maps each decision to its guide. If the guide falls short, continue in the official documentation of the service.
+
 ## Conventions
 
 - Code examples use `@aws-sdk/lib-dynamodb` (AWS SDK for JavaScript v3). Patterns translate mechanically to `boto3` (Python), the Go SDK, etc.

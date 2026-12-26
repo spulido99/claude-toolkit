@@ -21,6 +21,10 @@ patterns for common use cases, and catalogs known gotchas.
 | "How do I parse a body / validate env / CORS?" | `references/05-shared-utilities.md` |
 | Pre-deploy checklist / rollback / stages | `references/06-deploy-workflow.md` |
 
+## Decisions this skill does not cover
+
+When an AWS decision is not settled here (for example, which service to use for vector search), open the matching AWS decision guide before choosing, ahead of blogs and your own memory, and cite it in the decision. Find it in `../../references/aws-decision-guides.md` (relative to this skill's folder), which maps each decision to its guide. If the guide falls short, continue in the official documentation of the service.
+
 ## Cross-cutting principles
 
 Apply to every CDK stack regardless of use case:
