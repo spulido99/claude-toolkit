@@ -1,0 +1,7 @@
+{
+  "name": "agent-workflow",
+  "version": "1.0.0",
+  "description": "Skills del flujo de trabajo con agentes: aterrizar un ticket terminado en la rama de integración del proyecto.",
+  "author": { "name": "spuli" },
+  "keywords": ["workflow", "agents", "integration-branch", "pull-request", "github"]
+}

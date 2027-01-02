@@ -169,6 +169,10 @@ Patterns for end-to-end tests written with Playwright for a web app or PWA (incl
 
 Each mechanical rule in the skill comes with the check that enforces it (a unit test, an assertion in the test setup, or a CI step) as example code for you to copy into your project. Complete files to copy, such as the workflow that deploys a developer's stack and runs the tests, the production deploy workflow, and the script that refuses a production deploy without a passing staging run, are in `assets/`, and each reference says when to open them. To check that Claude finds this skill for the right questions, run the harness in `plugins/dev-patterns/skills/e2e-testing/scripts/`, which asks Claude the questions in `tests/scenarios.txt` with and without the skill installed (see "Testing the skills" below).
 
+## AWS decision guides
+
+`aws-cdk-patterns`, `bedrock-agentcore`, and `dynamodb-design` share `references/aws-decision-guides.md`, at the root of the plugin. It maps each decision to the AWS decision guide that covers it. When a skill does not settle an AWS decision, Claude opens that guide first and cites it.
+
 ## Installation
 
 This plugin is part of the `claude-skills` marketplace. Install via Claude Code plugin marketplace or clone the repo and point Claude Code at the plugin directory.
