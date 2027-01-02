@@ -130,6 +130,10 @@ Patterns for running a Python agent (LangGraph or deepagents) on Amazon Bedrock 
 
 Every mechanical rule ships with a check (pytest, jest, or shell). Test with the harness in `plugins/dev-patterns/skills/bedrock-agentcore/scripts/`.
 
+## AWS decision guides
+
+`aws-cdk-patterns`, `bedrock-agentcore`, and `dynamodb-design` share `references/aws-decision-guides.md`, at the root of the plugin. It maps each decision to the AWS decision guide that covers it. When a skill does not settle an AWS decision, Claude opens that guide first and cites it.
+
 ## Installation
 
 This plugin is part of the `claude-skills` marketplace. Install via Claude Code plugin marketplace or clone the repo and point Claude Code at the plugin directory.

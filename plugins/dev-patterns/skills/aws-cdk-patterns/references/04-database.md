@@ -6,7 +6,7 @@
 
 ## Contents
 
-1. **Aurora Serverless v2 patterns** — `DatabaseCluster` with scale-to-zero (PostgreSQL 16.3+), Data API, generated secret, and `isProd` branching on backup/retention.
+1. **Relational storage: Aurora DSQL or Aurora Serverless v2** — Which engine fits, then the `DatabaseCluster` with scale-to-zero (PostgreSQL 16.3+), Data API, generated secret, and `isProd` branching on backup/retention.
 2. **DynamoDB — single-table vs multi-table decision tree** — When each pattern fits, and an explicit statement that neither is universally correct.
 3. **DynamoDB construct patterns** — Canonical `Table` construct with billing mode, PITR, TTL, and GSIs.
 4. **Atomic uniqueness pattern (critical)** — Dedicated lookup table with `attribute_not_exists` and `TransactWriteCommand`. The core pattern of the skill.
@@ -16,9 +16,14 @@
 8. **Verification** — CLI commands to confirm tables, TTL, and clusters are configured correctly.
 9. **Further reading** — Links to the underlying AWS and CDK docs.
 
-## Section 1: Aurora Serverless v2 patterns
+## Section 1: Relational storage: Aurora DSQL or Aurora Serverless v2
 
-Aurora Serverless v2 with scale-to-zero is the default choice for serverless relational storage. The cluster pauses compute after an idle window (default five minutes, tunable via `serverlessV2AutoPauseDuration`) and resumes on the next query, so the cost floor is storage-only. Two non-obvious requirements apply: the engine version must be one that supports scale-to-zero, and the Data API must be enabled so Lambdas can reach the cluster without being placed in a VPC.
+Choose the relational engine before copying this pattern. AWS's [database decision guide](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html) (last updated December 17, 2026) splits it by the PostgreSQL features the application needs:
+
+- **Aurora DSQL** fits a new relational application that needs no specific PostgreSQL extension or feature. It has no VPC or instances to manage and scales to zero when idle. In exchange, commits can fail with a serialization error that the application must retry, and one transaction can modify at most 3,000 rows. This skill has no DSQL construct yet; follow the [Aurora DSQL documentation](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html).
+- **Aurora PostgreSQL** fits an application that needs what DSQL does not support: extensions such as pgvector or PostGIS, procedural languages, or triggers. Run it as Aurora Serverless v2 with scale-to-zero, the pattern in the rest of this section.
+
+With Aurora Serverless v2, the cluster pauses compute after an idle window (default five minutes, tunable via `serverlessV2AutoPauseDuration`) and resumes on the next query, so the cost floor is storage-only. Two non-obvious requirements apply: the engine version must be one that supports scale-to-zero, and the Data API must be enabled so Lambdas can reach the cluster without being placed in a VPC.
 
 **Engine versions that support scale-to-zero on Aurora PostgreSQL** (as of AWS's Q4 2024 rollout — verify current list in the RDS release notes before picking one for prod):
 

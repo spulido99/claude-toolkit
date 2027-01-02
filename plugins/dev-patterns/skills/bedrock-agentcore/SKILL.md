@@ -18,6 +18,10 @@ Reference skill for running a Python agent (LangGraph or deepagents) on Amazon B
 | Traces, alarms, evals against the deployed runtime, smoke tests | `references/04-observability-and-evals.md` |
 | Diagnosing an AgentCore error or surprising behavior | `references/05-gotchas.md` |
 
+## Decisions this skill does not cover
+
+When an AWS decision is not settled here, open the matching AWS decision guide before choosing, ahead of blogs and your own memory, and cite it in the decision. Find it in `../../references/aws-decision-guides.md` (relative to this skill's folder), which maps each decision to its guide. If the guide falls short, continue in the official documentation of the service.
+
 ## Cross-cutting principles
 
 Each rule is explained in the reference it points to:

@@ -532,6 +532,8 @@ When module A needs data from module B, call module B's exposed API endpoint wit
 
 This pattern preserves bounded context boundaries. Module A does not know module B's DynamoDB table name, partition key design, or storage details. If module B refactors its data layer, module A is unaffected as long as the API contract is stable.
 
+**Why not VPC Lattice.** AWS's [identity decision guide](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/identity-on-aws-how-to-choose.html) (last updated December 18, 2026) lists VPC Lattice first for service-to-service authentication and API Gateway with SigV4 as the complement. This skill stays with SigV4 because each module already exposes an API Gateway endpoint, so a small serverless project gets authenticated calls without another service to operate. Reconsider Lattice when services span several VPCs or accounts.
+
 ### Acceptable for reads: direct table grants
 
 For tightly coupled cross-cutting reads where the REST round-trip is prohibitively expensive or the data is fundamentally shared (configuration tables, lookup tables), grant read-only access to the other module's table directly.
